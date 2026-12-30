@@ -1,0 +1,211 @@
+#root {
+	--portfolio-type-unit: calc(100vw / 1280);
+	--portfolio-canvas-type-unit: min(var(--portfolio-type-unit), calc((100svh - 80 * var(--portfolio-type-unit)) / 752));
+	--portfolio-meta: calc(10 * var(--portfolio-type-unit));
+	--portfolio-tracking-tight: -.05em;
+	--portfolio-tracking-wide: .1em;
+}
+
+/* Match the reference's print texture on text layers. Keep photographs,
+   decorated paper, and the paper fold surfaces outside these filters. */
+#root .portfolio-masthead h1,
+#root .portfolio-tagline,
+#root .folder-name,
+#root .portfolio-location .location-lettering,
+#root .home-pill,
+#root .section-tab > span,
+#root .portfolio-version,
+#root .portfolio-list-head h1,
+#root .work-caption,
+#root .portfolio-footer .ink-link,
+#root .portfolio-canvas h1,
+#root .about-actions a,
+#root .contact-layout > h1,
+#root .contact-note,
+#root .contact-connect h2,
+#root .contact-signoff,
+#root .project-detail header > :is(a, h1, p),
+#root .project-overview h2,
+#root .project-overview > div > p:not(.case-lead),
+#root .project-chapters :is(h2, .chapter-copy, figcaption),
+#root .project-next > span,
+#root .portfolio-lost :is(h1, p, a) {
+	filter: url(#portfolio-ink);
+}
+
+#root .portfolio-list-head p,
+#root .about-copy > p,
+#root .case-lead {
+	filter: url(#portfolio-ink-marked);
+}
+
+#root .portfolio,
+#root .folder-link,
+#root .portfolio-sheet {
+	color: var(--sheet-text, #000);
+}
+#root .portfolio-dark.portfolio-page { --sheet-text: #fff; }
+#root .portfolio-dark .section-tab[aria-current], #root .portfolio-dark .portfolio-version { color: #fff; }
+
+#root .portfolio-masthead h1 {
+	font-size: calc(24 * var(--portfolio-type-unit));
+	font-weight: 400;
+	letter-spacing: var(--portfolio-tracking-tight);
+	line-height: 1.2;
+}
+#root .portfolio-tagline,
+#root .index-note-copy,
+#root .portfolio-location {
+	font-size: var(--portfolio-meta);
+	font-weight: 400;
+	letter-spacing: var(--portfolio-tracking-wide);
+	line-height: 1.2;
+}
+#root .folder .folder-name {
+	font-size: calc(50 * var(--portfolio-type-unit));
+	font-weight: 400;
+	letter-spacing: var(--portfolio-tracking-tight);
+	line-height: 1.2;
+}
+#root .home-pill,
+#root .section-tab {
+	color: #000;
+	font-weight: 400;
+	letter-spacing: var(--portfolio-tracking-tight);
+	line-height: 1.2;
+}
+#root .home-pill {
+	font-size: calc(10.24 * var(--portfolio-type-unit));
+	/* Maintain the existing tab silhouette while correcting the baseline. */
+	min-height: calc(28.35 * var(--portfolio-type-unit));
+	display: grid;
+	align-items: center;
+	padding-block: 0;
+}
+#root .section-tab { font-size: calc(11.52 * var(--portfolio-type-unit)); }
+#root .section-tab[aria-current] { font-size: calc(24 * var(--portfolio-type-unit)); }
+#root .portfolio-meta,
+#root .portfolio-version,
+#root .portfolio-footer,
+#root .work-caption {
+	font-size: var(--portfolio-meta);
+	font-weight: 400;
+	letter-spacing: var(--portfolio-tracking-wide);
+	line-height: 1.2;
+}
+#root .portfolio-footer small, #root .contact-signoff { color: inherit; opacity: .5; }
+#root .work-caption small { color: inherit; opacity: .5; }
+#root .portfolio-list-head h1,
+#root .portfolio-canvas h1,
+#root .contact-layout > h1,
+#root .project-detail h1 {
+	font-weight: 400;
+	letter-spacing: var(--portfolio-tracking-tight);
+	line-height: 1.1;
+}
+#root .sheet-work .portfolio-list-head h1 { font-size: calc(48 * var(--portfolio-type-unit)); }
+#root .archive-title h1 { font-size: calc(64 * var(--portfolio-type-unit)); }
+#root .portfolio-list-head p,
+#root .contact-note {
+	font-size: var(--portfolio-meta);
+	font-weight: 300;
+	letter-spacing: var(--portfolio-tracking-wide);
+	line-height: 1.2;
+}
+#root .about-canvas h1,
+#root .contact-layout > h1 { font-size: calc(64 * var(--portfolio-canvas-type-unit)); }
+#root .about-copy {
+	font-size: calc(14 * var(--portfolio-canvas-type-unit));
+	font-weight: 400;
+	letter-spacing: var(--portfolio-tracking-tight);
+	line-height: 1.5;
+}
+#root .about-actions a { font-size: calc(16 * var(--portfolio-canvas-type-unit)); letter-spacing: var(--portfolio-tracking-tight); }
+#root .contact-layout { --contact-unit: var(--portfolio-canvas-type-unit); }
+#root .contact-layout .contact-note { font-size: calc(10 * var(--portfolio-canvas-type-unit)); }
+#root .contact-layout .contact-connect h2 {
+	font-size: calc(36 * var(--portfolio-canvas-type-unit));
+	font-weight: 400;
+	letter-spacing: var(--portfolio-tracking-tight);
+	line-height: 1.2;
+}
+#root .contact-layout .social-links {
+	font-size: calc(14 * var(--portfolio-canvas-type-unit));
+	font-weight: 400;
+	letter-spacing: var(--portfolio-tracking-tight);
+	line-height: 1.5;
+	text-transform: none;
+}
+#root .receipt-print .receipt-thanks,
+#root .receipt-print .receipt-edition {
+	font-size: calc(11.23 * var(--portfolio-canvas-type-unit));
+}
+#root .receipt-print .receipt-thanks { letter-spacing: var(--portfolio-tracking-tight); line-height: 1.2; }
+#root .receipt-print .receipt-edition { letter-spacing: calc(-.328 * var(--portfolio-canvas-type-unit)); line-height: 1.1; }
+
+#root .project-detail h1 { font-size: calc(40 * var(--portfolio-type-unit)); }
+#root .project-credit { line-height: 1.2; opacity: .5; }
+#root .project-overview > div,
+#root .chapter-copy {
+	font-size: var(--portfolio-meta);
+	font-weight: 300;
+	letter-spacing: var(--portfolio-tracking-wide);
+	line-height: 1.6;
+}
+#root .case-lead {
+	font-size: calc(14 * var(--portfolio-type-unit));
+	font-weight: 400;
+	letter-spacing: var(--portfolio-tracking-tight);
+	line-height: 1.5;
+}
+#root .project-next {
+	font-size: calc(24 * var(--portfolio-type-unit));
+	font-weight: 400;
+	letter-spacing: var(--portfolio-tracking-tight);
+	line-height: 1.2;
+}
+#root .project-next > span:nth-child(2) { text-transform: uppercase; }
+
+@media (max-width: 767px) {
+	#root {
+		--portfolio-type-unit: calc(100vw / 390);
+		--portfolio-canvas-type-unit: var(--portfolio-type-unit);
+		--portfolio-meta: max(10px, calc(10 * var(--portfolio-type-unit)));
+	}
+	#root .portfolio-masthead h1 { font-size: calc(20 * var(--portfolio-type-unit)); }
+	#root .portfolio-tagline,
+#root .portfolio-location { font-size: max(9px, calc(9 * var(--portfolio-type-unit))); }
+	#root .folder .folder-name { font-size: max(18px, calc(18 * var(--portfolio-type-unit))); }
+	#root .home-pill { min-height: 0; padding-block: calc(5 * var(--portfolio-type-unit)); }
+	#root .home-pill, #root .section-tab { font-size: max(9px, calc(9 * var(--portfolio-type-unit))); }
+	#root .section-tab[aria-current] { font-size: max(14px, calc(14 * var(--portfolio-type-unit))); }
+	#root .sheet-work .portfolio-list-head h1 { font-size: calc(34 * var(--portfolio-type-unit)); }
+	#root .archive-title h1,
+#root .about-canvas h1 { font-size: calc(44 * var(--portfolio-type-unit)); }
+	#root .portfolio-list-head p { line-height: 1.5; }
+	#root .about-copy {
+		font-size: max(10px, calc(10 * var(--portfolio-type-unit)));
+		line-height: 1.6;
+	}
+	#root .about-actions a {
+		font-size: max(11px, calc(11 * var(--portfolio-type-unit)));
+		line-height: 1.5;
+	}
+	#root .about-canvas .portfolio-footer,
+#root .contact-signoff {
+		font-size: max(9px, calc(9 * var(--portfolio-type-unit)));
+		letter-spacing: var(--portfolio-tracking-wide);
+		line-height: 1.2;
+	}
+	#root .contact-layout > h1 { font-size: calc(36 * var(--portfolio-type-unit)); }
+	#root .contact-layout .contact-note {
+		font-size: max(10px, calc(10 * var(--portfolio-type-unit)));
+		line-height: 1.6;
+	}
+	#root .contact-layout .contact-connect h2 { font-size: max(20px, calc(20 * var(--portfolio-type-unit))); }
+	#root .contact-layout .social-links { font-size: max(11px, calc(11 * var(--portfolio-type-unit))); }
+	#root .project-detail h1 { font-size: calc(28 * var(--portfolio-type-unit)); }
+	#root .project-credit { line-height: 1.6; }
+	#root .case-lead { font-size: max(14px, calc(14 * var(--portfolio-type-unit))); }
+	#root .project-next { font-size: max(20px, calc(20 * var(--portfolio-type-unit))); }
+}

@@ -1,0 +1,98 @@
+.contact-layout {
+	--contact-unit: calc(100vw / 1325);
+	position: relative;
+	min-height: calc(100svh - var(--portfolio-nav-height));
+	background:
+		linear-gradient(90deg, transparent 8%, #08080808 8.08%, transparent 8.2%, transparent 46%, #08080808 46.08%, transparent 46.2%, transparent 48.8%, #08080808 48.88%, transparent 49%, transparent 91.8%, #08080808 91.88%, transparent 92%),
+		linear-gradient(180deg, transparent calc(7.6vw - 1px), #08080808 7.6vw, transparent calc(7.6vw + 1px), transparent calc(11.35vw - 1px), #08080808 11.35vw, transparent calc(11.35vw + 1px), transparent calc(46.2vw - 1px), #08080808 46.2vw, transparent calc(46.2vw + 1px));
+}
+.contact-layout > h1 {
+	position: absolute; left: 7.15%; top: 6.72vw; margin: 0;
+	font-size: calc(64 * var(--contact-unit)); font-weight: 400; letter-spacing: -.05em; line-height: 1.1; text-transform: uppercase;
+}
+.contact-layout h1 .ink-brush { left: .13em; width: 5.11em; height: .19em; bottom: -.19em; rotate: -1deg; }
+.contact-note {
+	position: absolute; margin: 0; text-align: justify; hyphens: auto;
+	font-size: calc(10 * var(--contact-unit)); font-weight: 300; line-height: 1.2; letter-spacing: .1em;
+}
+.contact-note-one { left: 48.85%; top: 15.22vw; width: 15.65%; }
+.contact-note-two { left: 62%; top: 24.28vw; width: 30%; }
+.contact-redact {
+	display: inline-block; width: 5.2em; height: .58em;
+	background: url('/portfolio-assets/brush-underline.webp') center / 100% 100% no-repeat;
+	rotate: .8deg;
+}
+.contact-curiosity { width: 6.55vw; position: absolute; top: 7.5vw; right: 8%; }
+.contact-curiosity span, .contact-curiosity svg { display: block; width: 100%; height: auto; overflow: visible; }
+.contact-curiosity [data-badge-run] { animation: curiosity-hold 850ms steps(10,end); }
+.contact-curiosity [data-badge-run] [data-part^='Ellipse'] { animation: curiosity-ink 360ms steps(4,end) both; }
+.contact-curiosity [data-badge-run] [data-part='W'] { animation: curiosity-bounce 520ms 90ms steps(5,end) both; }
+.contact-curiosity [data-badge-run] [data-part='H'] { animation: curiosity-bounce 480ms 45ms steps(5,end) both; }
+.contact-curiosity [data-badge-run] [data-part='C'] { animation: curiosity-bounce 570ms 130ms steps(6,end) both; }
+.contact-curiosity [data-badge-run] [data-part^='Arrow'] { animation: curiosity-ink 350ms 300ms steps(4,end) both; }
+@keyframes curiosity-hold { from { opacity: .98; } to { opacity: 1; } }
+@keyframes curiosity-ink { from { opacity: 0; } to { opacity: 1; } }
+@keyframes curiosity-bounce { 0% { opacity: 0; } 30% { opacity: 1; translate: 0 -2px; } 60% { translate: 0 1.5px; } 100% { translate: none; } }
+.contact-receipt-wrap { position: absolute; top: 16.85vw; left: 17.15%; width: 14.6%; }
+.contact-layout .contact-receipt {
+	--paper-line: #201f1f;
+	width: 100%; min-height: 0; aspect-ratio: 129.407 / 295.249;
+	border: 0; display: block; padding: 0; background: transparent;
+	font-size: calc(7.3 * var(--contact-unit)); line-height: 1.2;
+	animation: receipt-feed 1380ms 350ms both;
+}
+.receipt-paper .paper-face {
+	background: var(--paper-color); outline: 1px solid var(--paper-line); outline-offset: -1px;
+}
+.receipt-print { display: flex; flex-direction: column; gap: 3.3%; height: 100%; padding: 9% 7.5%; }
+.receipt-print .receipt-barcode { display: block; margin-inline: auto; min-height: 1em; }
+.receipt-print hr { opacity: .72; }
+.receipt-print .receipt-thanks { font-size: 1.7em; }
+.receipt-reference, .receipt-kicker, .receipt-foot { font-size: .83em; }
+.receipt-edition { font-size: 1.65em; margin-block: .15em .4em; }
+.receipt-print dl { display: block; margin: 0; text-align: left; }
+.receipt-print dl div, .receipt-total, .receipt-foot { display: flex; justify-content: space-between; gap: .4em; }
+.receipt-foot { align-items: center; gap: .5em; }
+.receipt-foot b { font: 750 2.05em/.95 system-ui,sans-serif; }
+.contact-layout .contact-connect {
+	position: absolute; left: 48.85%; top: 37.02vw; width: 43.6%; padding: 0;
+}
+.contact-rule {
+	display: block; height: 1px; width: 46%; margin-bottom: 2.65vw; background: #111;
+	transform-origin: left; animation: contact-rule-in 500ms 1850ms steps(6,end) both;
+}
+@keyframes contact-rule-in { from { scale: 0 1; } to { scale: 1 1; } }
+.contact-layout .contact-connect h2 {
+	font-size: calc(36 * var(--contact-unit)); letter-spacing: -.05em; line-height: 1.1;
+	margin-bottom: 1.7vw;
+}
+.contact-layout .social-links { justify-content: space-between; font-size: calc(14 * var(--contact-unit)); text-transform: uppercase; gap: .8em; }
+.contact-signoff { display: none; }
+@media (min-width: 768px) {
+	:root { --portfolio-nav-height: 5.28vw; }
+	.contact-layout { min-height: max(calc(100svh - var(--portfolio-nav-height)), 51vw); }
+}
+@media (max-width: 767px) {
+	.contact-layout {
+		--contact-unit: calc(100vw / 390);
+		display: flex; flex-direction: column; background: none;
+		padding: 0 4.1% 24px;
+	}
+	.contact-layout > h1 { position: static; order: 1; font-size: clamp(32px, 9.3vw, 64px); margin: 66px 0 12px; }
+	.contact-note { position: static; width: auto; text-align: left; font-size: max(10px, calc(10.8 * var(--contact-unit))); line-height: 1.53; }
+	.contact-note-one { order: 2; margin-top: 13px; }
+	.contact-note-two { order: 3; margin-top: 13px; }
+	.contact-curiosity { width: 16.5vw; right: 4.3%; top: 12px; }
+	.contact-receipt-wrap { position: static; order: 4; width: min(54.5%, 270px); align-self: center; margin: 41px 0 55px; }
+	.contact-layout .contact-connect { position: static; order: 5; width: 100%; }
+	.contact-layout .contact-connect h2 { font-size: max(20px, calc(20 * var(--contact-unit))); margin-bottom: 12px; }
+	.contact-rule { margin-bottom: 21px; }
+	.contact-layout .social-links { justify-content: flex-start; gap: .8em 1em; font-size: max(10px, calc(12 * var(--contact-unit))); }
+	.contact-signoff { display: block; order: 6; margin-top: 30px; font-size: 9px; letter-spacing: .1em; text-transform: uppercase; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.contact-layout *, .contact-layout [data-part] { animation: none !important; }
+}
+
+.contact-layout .copy-email { text-transform: none; }
+@media (min-width: 768px) and (max-width: 1023px) { .contact-layout .contact-connect { top: 38.5vw; } }
