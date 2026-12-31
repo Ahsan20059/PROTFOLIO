@@ -152,6 +152,7 @@ export function PortfolioLoader() {
 	useEffect(() => {
 		const motion = matchMedia('(prefers-reduced-motion: reduce)');
 		const content = document.getElementById('root');
+		const animationStarted = performance.now();
 		let exitTimer: number | undefined;
 		const fallback = motion.matches ? undefined : window.setTimeout(reveal, deadline);
 		let revealTimer: number | undefined;
@@ -189,7 +190,10 @@ export function PortfolioLoader() {
 			'.portfolio :is(.sheet-print, .portrait-frame, .slide-frames img:not([hidden]), .horse-frames img:not([hidden]), .stamp-paper)',
 		);
 		void Promise.allSettled([document.fonts.ready, ...Array.from(essential, image => image.decode())]).then(() => {
-			if (active && exitTimer === undefined) revealTimer = window.setTimeout(reveal, Math.max(0, minimum - performance.now()));
+			if (active && exitTimer === undefined) {
+				const elapsed = performance.now() - animationStarted;
+				revealTimer = window.setTimeout(reveal, Math.max(0, minimum - elapsed));
+			}
 		});
 		return () => {
 			active = false;
