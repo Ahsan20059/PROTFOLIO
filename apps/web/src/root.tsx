@@ -8,7 +8,8 @@ import {
 	ScrollRestoration,
 } from 'react-router';
 import type { Route } from './+types/root';
-import { PortfolioLoader } from '@/components/home/portfolio';
+import { PortfolioLoader } from '@/components/home/portfolio-loader';
+import loaderStyles from '@/components/home/portfolio-loader.css?inline';
 import { AnimatedPortfolioIcon } from '@/components/home/portfolio-motion';
 import { PortfolioInkFilters } from '@/components/home/portfolio-ink';
 import { PortfolioNotFound } from '@/components/home/portfolio-pages';
@@ -65,6 +66,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 				<meta charSet="utf-8" />
 				<meta name="viewport" content="width=device-width, initial-scale=1" />
 				<Meta />
+				<style>{loaderStyles}</style>
 				<Links />
 				<HorizonsPreviewScripts />
 			</head>

@@ -11,6 +11,7 @@ export const portfolioOwner = {
 	name: 'Ahsan Khan',
 	profession: 'Software Engineer & Developer',
 	titleLines: ['Software Engineer /', 'Developer'],
+	mobileTitleLines: ['Software', 'Engineer /', 'Developer'],
 	tagline: 'Think logically. Build creatively.',
 	location: 'Noida — India',
 	email: 'er.ahsan.dev@gmail.com',

@@ -60,7 +60,6 @@
 }
 @keyframes ink-swipe { from { background-size: 0 100%; } to { background-size: 100% 100%; } }
 
-.tagline-phone { display: none; }
 .portfolio-location img {
 	position: absolute;
 	width: 135%;
@@ -195,10 +194,8 @@
 .folder[data-reaction] .stamp-ring .q-left { animation-delay: .5s; }
 @keyframes ring-steps { 0%, 12% { opacity: 0; } 13%, 100% { opacity: 1; } }
 
-.portfolio-loader { animation-duration: 1850ms; }
 .portfolio:has(.desk) .folder { animation: folder-settle 580ms calc(80ms + var(--folder-index) * 95ms) cubic-bezier(.22,.61,.36,1) both; }
 @keyframes folder-settle { from { transform: translateY(100%); } to { transform: translateY(0); } }
-body:has(.portfolio-loader) .portfolio .folder { animation-play-state: paused; }
 
 .about-profile-photo {
 	width: 74%; height: 70%; object-fit: cover; object-position: 50% 42%; rotate: -4deg;
@@ -234,16 +231,7 @@ body:has(.portfolio-loader) .portfolio .folder { animation-play-state: paused; }
 .project-chapters [data-reveal-panel][data-reveal-pending] { opacity: 0; translate: 0 24px; }
 .project-chapters [data-reveal-panel] { transition: opacity 800ms ease-out, translate 800ms cubic-bezier(.22,.61,.36,1); }
 @media (max-width: 767px) {
-	.tagline-desktop { display: none; }
-	.tagline-phone { display: block; }
-	.tagline-phone > span { display: block; animation: none; }
-	.sticker.star { width: 12.9vw; top: calc(var(--p-step) * .47); }
-	.sticker.globe > span { width: 72%; }
-	.sticker.process { left: 7%; }
-	.sticker.portrait { top: calc(var(--p-step) * .43); }
-	.sticker.horse { top: calc(var(--p-step) * .49); }
 	.tab-brush { height: 6px; }
-	.portfolio-location img { display: none; }
 }
 @media (hover: none), (pointer: coarse) {
 	.folder-link:hover .folder-brush { clip-path: inset(0 100% 0 0); }
@@ -263,7 +251,6 @@ body:has(.portfolio-loader) .portfolio .folder { animation-play-state: paused; }
 
 :root { --powder-blue: #cae5f0; }
 
-.portfolio-pile { display: block; width: 100%; height: 100%; }
 .scramble-letter { white-space: pre; }
 .ink-brush { bottom: -.015em; }
 .circled-phrase { position: relative; white-space: nowrap; }

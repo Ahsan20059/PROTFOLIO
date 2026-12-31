@@ -10,15 +10,15 @@ import globe from './stickers/globe.svg?raw';
 
 export const media = (name: string) => `/portfolio-assets/${name}`;
 export const profilePhoto = media('profile-portrait.png');
-const artwork = { sound, heads, flag, ring, arrows, burst, globe };
+export const stickerArtwork = { sound, heads, flag, ring, arrows, burst, globe };
 const printAngles = [-4, 3, -2, 5, -3, 2, -5, 4];
 const printOrder = [0, 1, 3, 4, 5, 6, 7, 2];
 const reactionHz = 12;
 
 // These vectors are the fixed, locally supplied artwork. The animated groups
 // need to stay in the document so CSS can address their individual paths.
-export function Sticker({ name, className }: { name: keyof typeof artwork; className?: string }) {
-	return <span aria-hidden="true" data-sticker={name} className={className} dangerouslySetInnerHTML={{ __html: artwork[name] }} />;
+export function Sticker({ name, className }: { name: keyof typeof stickerArtwork; className?: string }) {
+	return <span aria-hidden="true" data-sticker={name} className={className} dangerouslySetInnerHTML={{ __html: stickerArtwork[name] }} />;
 }
 
 export function Brush({ className = 'ink-brush' }: { className?: string }) {
@@ -337,88 +337,7 @@ export function Scramble({ text, label }: { text: string; label: string }) {
 		{Array.from(text, (letter, index) => <ScrambleLetter letter={letter} key={index} />)}</span>;
 }
 
-const pile = [
-	{ name: 'heads', x: -.40, y: .04, angle: -.17, at: 140, size: 1.28 },
-	{ name: 'burst', x: .32, y: -.21, angle: .63, at: 355, size: .88 },
-	{ name: 'arrows', x: -.70, y: -.38, angle: -.49, at: 474, size: .75 },
-	{ name: 'sound', x: .73, y: .18, angle: .45, at: 561, size: .65 },
-	{ name: 'flag', x: -.17, y: .66, angle: -.24, at: 658, size: .62 },
-	{ name: 'ring', x: .08, y: -.66, angle: .25, at: 751, size: .57 },
-	{ name: 'globe', x: -.34, y: -.43, angle: -.29, at: 866, size: .65 },
-	{ name: 'arrows', x: -.04, y: .26, angle: .44, at: 992, size: .79 },
-	{ name: 'burst', x: .56, y: -.46, angle: -.55, at: 1064, size: .72 },
-] as const;
-
-export function StickerPile() {
-	const canvas = useRef<HTMLCanvasElement>(null);
-
-	useEffect(() => {
-		const element = canvas.current;
-		const ctx = element?.getContext('2d');
-		if (!element || !ctx) return;
-
-		const sources = new Map<string, { image: HTMLImageElement; url: string; aspect: number }>();
-		for (const { name } of pile) {
-			if (sources.has(name)) continue;
-			const svg = artwork[name].replaceAll('var(--powder-blue)', '#cae5f0');
-			const viewBox = svg.match(/viewBox="[^ ]+ [^ ]+ ([\d.]+) ([\d.]+)"/);
-			const aspect = viewBox ? Number(viewBox[1]) / Number(viewBox[2]) : 1;
-			const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
-			const image = new Image();
-			image.src = url;
-			sources.set(name, { image, url, aspect });
-		}
-		let width = 0;
-		let height = 0;
-		function resize() {
-			if (!element || !ctx) return;
-			width = element.clientWidth;
-			height = element.clientHeight;
-			const dpr = Math.min(devicePixelRatio, 2);
-			element.width = Math.round(width * dpr);
-			element.height = Math.round(height * dpr);
-			ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-		}
-		resize();
-		window.addEventListener('resize', resize);
-		const start = performance.now();
-		let raf = 0;
-		function render(now: number) {
-			if (!ctx) return;
-			const elapsed = now - start;
-			const unit = Math.min(156, Math.max(68, Math.min(width, height) * .19));
-			ctx.clearRect(0, 0, width, height);
-			for (const item of pile) {
-				const source = sources.get(item.name);
-				if (!source?.image.complete || !source.image.naturalWidth || elapsed < item.at) continue;
-				const progress = Math.min(1, (elapsed - item.at) / 245);
-				const remaining = 1 - progress;
-				const size = unit * item.size;
-				const imageHeight = size / source.aspect;
-				ctx.save();
-				ctx.translate(width / 2 + item.x * unit, height / 2 + item.y * unit - remaining ** 2 * 46);
-				ctx.rotate(item.angle - remaining * .6);
-				ctx.shadowColor = 'rgb(0 0 0 / 15%)';
-				ctx.shadowBlur = 6;
-				ctx.shadowOffsetY = 3;
-				const scale = .48 + .52 * Math.sin(progress * Math.PI / 2);
-				ctx.drawImage(source.image, -size / 2, -imageHeight / 2, size * scale, imageHeight);
-				ctx.restore();
-			}
-			raf = requestAnimationFrame(render);
-		}
-		raf = requestAnimationFrame(render);
-		return () => {
-			cancelAnimationFrame(raf);
-			window.removeEventListener('resize', resize);
-			for (const source of sources.values()) URL.revokeObjectURL(source.url);
-		};
-	}, []);
-
-	return <canvas className="portfolio-pile" />;
-}
-
-export function Typewriter({ lines }: { lines: readonly string[] }) {
+export function Typewriter({ lines, compactLines }: { lines: readonly string[]; compactLines: readonly string[] }) {
 	const [ready, setReady] = useState(false);
 	const [position, setPosition] = useState(0);
 	const [showCaret, setShowCaret] = useState(false);
@@ -444,20 +363,21 @@ export function Typewriter({ lines }: { lines: readonly string[] }) {
 				}
 			}
 			function begin() {
+				document.removeEventListener('portfolio:entrance-start', begin);
+				document.removeEventListener('portfolio:entrance-complete', begin);
+				if (motion.matches) return;
 				setReady(true);
 				setPosition(0);
 				setShowCaret(true);
 				timer = window.setTimeout(type, 450);
 			}
-			if (document.querySelector('.portfolio-loader')) document.addEventListener('portfolio:entrance-complete', begin, { once: true });
-			else {
-				timer = window.setTimeout(() => {
-					if (document.querySelector('.portfolio-loader')) document.addEventListener('portfolio:entrance-complete', begin, { once: true });
-					else begin();
-				}, 0);
-			}
+			if (document.querySelector('.portfolio-loader')) {
+				document.addEventListener('portfolio:entrance-start', begin, { once: true });
+				document.addEventListener('portfolio:entrance-complete', begin, { once: true });
+			} else begin();
 			dispose = () => {
 				clearTimeout(timer);
+				document.removeEventListener('portfolio:entrance-start', begin);
 				document.removeEventListener('portfolio:entrance-complete', begin);
 			};
 		}
@@ -469,18 +389,22 @@ export function Typewriter({ lines }: { lines: readonly string[] }) {
 		};
 	}, [lines]);
 
-	let offset = 0;
-	return <span className="header-typewriter">
-		<span className="sr-only">{lines.join(' ')}</span>
-		{lines.map((line, row) => {
+	function renderLines(rows: readonly string[]) {
+		let offset = 0;
+		return rows.map((line, row) => {
 			const count = ready ? Math.min(line.length, Math.max(0, position - offset)) : line.length;
 			const cursor = ready && showCaret && position >= offset &&
-				(row === lines.length - 1 || position <= offset + line.length);
+				(row === rows.length - 1 || position <= offset + line.length);
 			offset += line.length + 1;
-			return <span className="header-type-row" aria-hidden="true" key={line}>
+			return <span className="header-type-row" key={line}>
 				<span className="header-type-sizing">{line}</span>
 				<span className="header-type-ink">{line.slice(0, count)}{cursor && <i />}</span>
 			</span>;
-		})}
+		});
+	}
+	return <span className="header-typewriter">
+		<span className="sr-only">{lines.join(' ')}</span>
+		<span className="header-type-wide" aria-hidden="true">{renderLines(lines)}</span>
+		<span className="header-type-compact" aria-hidden="true">{renderLines(compactLines)}</span>
 	</span>;
 }

@@ -1,13 +1,14 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Link } from 'react-router';
 import { portfolioOwner, sections } from './portfolio-data';
-import { Brush, FolderDecorations, markPortfolioNavigation, media, Scramble, Sticker, StickerPile, Typewriter, useFolderMotion } from './portfolio-motion';
+import { Brush, FolderDecorations, markPortfolioNavigation, media, Scramble, Sticker, Typewriter, useFolderMotion } from './portfolio-motion';
 import { PaperFold } from './paper-fold';
 import './portfolio.css';
 import './portfolio-effects.css';
+import './portfolio-responsive.css';
 
 const desktopFolder = 'M1119.59 42.8303C1127.48 61.1965 1145.55 73.1006 1165.53 73.1006H1280V478.936H0L0 73.1006H572.118C592.106 73.1006 610.173 61.1965 618.061 42.8303L623.454 30.2703C631.342 11.9041 649.409 0 669.397 0L1068.25 0C1088.24 0 1106.31 11.9041 1114.2 30.2703L1119.59 42.8303Z';
-const phoneFolder = 'M0 40H170C178 40 184 36 186 29L190 12C192 5 198 0 206 0H310C318 0 324 5 326 12L330 29C332 36 338 40 346 40H390V262H0Z';
+const phoneFolder = 'M0 40H170C178 40 184 36 186 29L190 12C192 5 198 0 206 0H310C318 0 324 5 326 12L330 29C332 36 338 40 346 40H380V262H0Z';
 
 let audioContext: AudioContext | undefined;
 
@@ -100,35 +101,6 @@ export function ContactLinks({ footer = false, phone = false }: { footer?: boole
 	</ul>;
 }
 
-export function PortfolioLoader() {
-	const [active, setActive] = useState(false);
-	useEffect(() => {
-		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-		try {
-			if (sessionStorage.getItem('portfolio-entrance')) return;
-			sessionStorage.setItem('portfolio-entrance', 'seen');
-		} catch {
-			// The animation still runs when browser storage is unavailable.
-		}
-		setActive(true);
-		const fallback = window.setTimeout(() => {
-			setActive(false);
-			document.dispatchEvent(new Event('portfolio:entrance-complete'));
-		}, 2100);
-		return () => window.clearTimeout(fallback);
-	}, []);
-
-	if (!active) return null;
-	return <div className="portfolio-loader" aria-hidden="true" onAnimationEnd={event => {
-		if (event.currentTarget === event.target) {
-			setActive(false);
-			document.dispatchEvent(new Event('portfolio:entrance-complete'));
-		}
-	}}>
-		<StickerPile />
-	</div>;
-}
-
 export function Portfolio() {
 	const sound = usePortfolioSound();
 	const folderMotion = useFolderMotion();
@@ -137,7 +109,7 @@ export function Portfolio() {
 		<main className="portfolio">
 			<header className="portfolio-masthead">
 				<h1><Scramble text={portfolioOwner.name} label={portfolioOwner.name} /></h1>
-				<p className="portfolio-tagline"><Typewriter lines={portfolioOwner.titleLines} /></p>
+				<p className="portfolio-tagline"><Typewriter lines={portfolioOwner.titleLines} compactLines={portfolioOwner.mobileTitleLines} /></p>
 				<SoundButton enabled={sound.enabled} toggle={sound.toggle} />
 				<IndexNote onSound={sound.tap} />
 			</header>
@@ -160,7 +132,8 @@ export function Portfolio() {
 							onFocus={event => { if (event.currentTarget.matches(':focus-visible')) folderMotion.enter(index); }}
 							onBlur={() => folderMotion.leave(index)}>
 							<svg className="folder-shape folder-shape-desktop" viewBox="0 0 1280 479" preserveAspectRatio="none" aria-hidden="true"><path d={desktopFolder} /></svg>
-							<svg className="folder-shape folder-shape-phone" viewBox="0 0 390 262" preserveAspectRatio="none" aria-hidden="true"><path d={phoneFolder} /></svg>
+							<span className="folder-mobile-fill" aria-hidden="true" />
+							<svg className="folder-shape folder-shape-phone" viewBox="0 0 380 262" preserveAspectRatio="none" aria-hidden="true"><path d={phoneFolder} /></svg>
 							<span className="folder-name" style={{ viewTransitionName: `portfolio-tab-${id}` }}>0{index + 1} {label}<Brush className="folder-brush" /></span>
 							<span aria-hidden="true"><FolderDecorations id={id} tick={folderMotion.active === index ? folderMotion.tick : -1} /></span>
 						</Link>

@@ -172,10 +172,6 @@
 		--portfolio-canvas-type-unit: var(--portfolio-type-unit);
 		--portfolio-meta: max(10px, calc(10 * var(--portfolio-type-unit)));
 	}
-	#root .portfolio-masthead h1 { font-size: calc(20 * var(--portfolio-type-unit)); }
-	#root .portfolio-tagline,
-#root .portfolio-location { font-size: max(9px, calc(9 * var(--portfolio-type-unit))); }
-	#root .folder .folder-name { font-size: max(18px, calc(18 * var(--portfolio-type-unit))); }
 	#root .home-pill { min-height: 0; padding-block: calc(5 * var(--portfolio-type-unit)); }
 	#root .home-pill, #root .section-tab { font-size: max(9px, calc(9 * var(--portfolio-type-unit))); }
 	#root .section-tab[aria-current] { font-size: max(14px, calc(14 * var(--portfolio-type-unit))); }
