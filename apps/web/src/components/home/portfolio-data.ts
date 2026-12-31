@@ -43,6 +43,7 @@ export const projects: Project[] = [
 	{
 		slug: 'bin-z',
 		title: 'BIN-Z',
+		liveUrl: 'https://project-binz.vercel.app/',
 		type: 'AI / Full Stack / Sustainability',
 		role: 'Team Lead and Developer',
 		lead: 'AI-Powered Waste Management Platform',
@@ -66,6 +67,7 @@ export const projects: Project[] = [
 	{
 		slug: 'edify',
 		title: 'EDIFY',
+		liveUrl: 'https://edify-t.vercel.app/MyProfile',
 		type: 'AI / Education / Full Stack',
 		role: 'Team Lead and Developer',
 		lead: 'AI-Powered Centralized Student Activity Management Platform',
@@ -77,6 +79,7 @@ export const projects: Project[] = [
 	{
 		slug: 'attrition-insight',
 		title: 'Attrition Insight',
+		liveUrl: 'https://employee-attrition-system-anqtawzumjnw4rtekdcnyu.streamlit.app/',
 		type: 'Machine Learning / Workforce Analytics',
 		role: 'Solo Project',
 		lead: 'Employee Attrition Prediction and Risk Scoring',
@@ -88,6 +91,7 @@ export const projects: Project[] = [
 	{
 		slug: 'student-performance-prediction',
 		title: 'Student Performance Prediction',
+		liveUrl: 'https://edupro-insights.streamlit.app/',
 		type: 'Machine Learning / Data Analysis',
 		role: 'Solo Project',
 		lead: 'Machine Learning-Based Academic Performance Analysis',

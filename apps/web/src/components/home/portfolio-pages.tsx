@@ -73,10 +73,10 @@ export function ProjectPage({ project }: { project: Project }) {
 	return <article className="project-detail">
 		<header>
 			<PortfolioLink className="portfolio-meta ink-link" to="/work" viewTransition>← Back to work</PortfolioLink>
-			<h1>{project.title}</h1>
-			<p className="portfolio-meta project-credit">{project.type} · {project.role}</p>
 			{project.liveUrl && <a className="portfolio-meta ink-link project-live-link" href={project.liveUrl}
 				target="_blank" rel="noopener noreferrer">LIVE PROJECT ↗</a>}
+			<h1>{project.title}</h1>
+			<p className="portfolio-meta project-credit">{project.type} · {project.role}</p>
 		</header>
 		<div className="project-cover"><BoardReveal key={project.slug}>
 			<ProjectScreenshot project={project} eager />
