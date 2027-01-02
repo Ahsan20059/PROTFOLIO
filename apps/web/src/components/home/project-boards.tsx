@@ -94,10 +94,12 @@ export function ProjectPreview({ project, hovered }: { project: Project; hovered
 			setFrame(0);
 			if (!motion.matches) return;
 			let next = prepare(1);
+			let following = prepare(2 % count);
 			timer = window.setInterval(() => {
 				if (next.status === 'loading') return;
 				if (next.status === 'ready') setFrame(next.index);
-				next = prepare((next.index + 1) % count);
+				next = following;
+				following = prepare((next.index + 1) % count);
 			}, 300);
 		}
 		syncMotion();
