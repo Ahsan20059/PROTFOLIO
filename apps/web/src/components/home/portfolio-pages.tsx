@@ -1,4 +1,4 @@
-import { type CSSProperties, type ReactNode } from 'react';
+import { useState, type CSSProperties, type ReactNode } from 'react';
 import { Link, type LinkProps } from 'react-router';
 import { ContactLinks } from './portfolio';
 import { Brush, InkHeading, markPortfolioNavigation, media, profilePhoto, Scramble } from './portfolio-motion';
@@ -47,9 +47,13 @@ function PortfolioFooter({ links = true }: { links?: boolean }) {
 	</footer>;
 }
 
-function WorkCard({ project, featured }: { project: Project; featured: boolean }) {
-	return <PortfolioLink to={`/work/${project.slug}`} viewTransition className="work-card">
-		<ProjectPreview project={project} featured={featured} />
+function WorkCard({ project }: { project: Project }) {
+	const [hovered, setHovered] = useState(false);
+	return <PortfolioLink to={`/work/${project.slug}`} viewTransition className="work-card"
+		onPointerEnter={event => { if (event.pointerType !== 'touch') setHovered(true); }}
+		onPointerLeave={() => setHovered(false)}
+		onPointerCancel={() => setHovered(false)}>
+		<ProjectPreview project={project} hovered={hovered} />
 		<span className="work-caption"><span className="ink-link">{project.title}</span><small>{project.type}</small></span>
 	</PortfolioLink>;
 }
@@ -61,7 +65,7 @@ export function WorkPage() {
 			<p>Selected projects in full-stack development, <mark>AI and applied machine learning.</mark></p>
 		</header>
 		<ul className="work-grid">
-			{projects.map((project, index) => <li key={project.slug}><WorkCard project={project} featured={index === 0} /></li>)}
+			{projects.map(project => <li key={project.slug}><WorkCard project={project} /></li>)}
 		</ul>
 		<PortfolioFooter />
 	</div>;

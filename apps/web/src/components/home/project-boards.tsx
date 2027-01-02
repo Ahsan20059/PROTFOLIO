@@ -63,19 +63,42 @@ export function ProjectScreenshot({ project, index = 0, preview = false, eager =
 		loading={eager ? 'eager' : 'lazy'} decoding="async" />;
 }
 
-export function ProjectPreview({ project, featured }: { project: Project; featured: boolean }) {
+export function ProjectPreview({ project, hovered }: { project: Project; hovered: boolean }) {
 	const [frame, setFrame] = useState(0);
-	const [cycle, setCycle] = useState(false);
 	useEffect(() => {
-		if (!cycle) return;
+		setFrame(0);
+		const count = project.screens.length;
+		if (!hovered || count < 2) return;
+
 		const motion = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
 		let timer: number | undefined;
+
+		function prepare(index: number) {
+			const slide: { index: number; status: 'loading' | 'ready' | 'failed' } = {
+				index,
+				status: index === 0 ? 'ready' : 'loading',
+			};
+			if (index > 0) {
+				const image = new Image();
+				image.src = projectImage(project, index);
+				void image.decode().then(
+					() => { slide.status = 'ready'; },
+					() => { slide.status = 'failed'; },
+				);
+			}
+			return slide;
+		}
+
 		function syncMotion() {
 			clearInterval(timer);
 			setFrame(0);
-			if (motion.matches) {
-				timer = window.setInterval(() => setFrame(current => (current + 1) % 3), 300);
-			}
+			if (!motion.matches) return;
+			let next = prepare(1);
+			timer = window.setInterval(() => {
+				if (next.status === 'loading') return;
+				if (next.status === 'ready') setFrame(next.index);
+				next = prepare((next.index + 1) % count);
+			}, 300);
 		}
 		syncMotion();
 		motion.addEventListener('change', syncMotion);
@@ -83,12 +106,10 @@ export function ProjectPreview({ project, featured }: { project: Project; featur
 			clearInterval(timer);
 			motion.removeEventListener('change', syncMotion);
 		};
-	}, [cycle]);
+	}, [hovered, project]);
 
-	return <span className="project-preview" aria-hidden="true" onPointerEnter={event => {
-		if (featured && event.pointerType !== 'touch') setCycle(true);
-	}} onPointerLeave={() => { setCycle(false); setFrame(0); }}>
+	return <span className="project-preview" aria-hidden="true">
 		<ProjectScreenshot project={project} preview />
-		{cycle && frame > 0 && <ProjectScreenshot project={project} index={frame} preview eager />}
+		{hovered && frame > 0 && <ProjectScreenshot project={project} index={frame} preview eager />}
 	</span>;
 }
